@@ -24,7 +24,7 @@ ENV NODE_ENV="${NODE_ENV}" \
   PATH="${PATH}:/node_modules/.bin" \
   USER="node"
 
-COPY --from=nickjj/stampy:v0.1.0 /usr/local/bin/stampy /usr/local/bin/stampy
+COPY --from=nickjj/stampy:v0.1.1 /usr/local/bin/stampy /usr/local/bin/stampy
 COPY --chown=node:node . ..
 
 RUN if [ "${NODE_ENV}" != "development" ]; then \
