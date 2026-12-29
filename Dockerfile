@@ -24,10 +24,15 @@ ENV NODE_ENV="${NODE_ENV}" \
   PATH="${PATH}:/node_modules/.bin" \
   USER="node"
 
+COPY --from=nickjj/stampy:v0.1.0 /usr/local/bin/stampy /usr/local/bin/stampy
 COPY --chown=node:node . ..
 
 RUN if [ "${NODE_ENV}" != "development" ]; then \
-  ../run yarn:build:js && ../run yarn:build:css; else mkdir -p /app/public; fi
+  ../run yarn:build:js && ../run yarn:build:css \
+  && stampy digest --compress gzip --include '*/**/*' /app/public; \
+  else \
+  mkdir -p /app/public; \
+  fi
 
 CMD ["bash"]
 
@@ -101,9 +106,6 @@ COPY --chown=python:python --from=assets /app/public /public
 COPY --chown=python:python --from=app-build /home/python/.local /home/python/.local
 COPY --from=app-build /usr/local/bin/uv /usr/local/bin/uvx /usr/local/bin/
 COPY --chown=python:python . .
-
-RUN if [ "${FLASK_DEBUG}" != "true" ]; then \
-  ln -s /public /app/public && SECRET_KEY=dummy flask digest compile && rm -rf /app/public; fi
 
 ENTRYPOINT ["/app/bin/docker-entrypoint-web"]
 

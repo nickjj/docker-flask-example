@@ -8,6 +8,9 @@ DEBUG = bool(strtobool(os.getenv("FLASK_DEBUG", "false")))
 SERVER_NAME = os.getenv(
     "SERVER_NAME", f"localhost:{os.getenv('PORT', '8000')}"
 )
+
+APP_ASSET_URL = os.getenv("APP_ASSET_URL", "")
+
 # SQLAlchemy.
 pg_user = os.getenv("POSTGRES_USER", "hello")
 pg_pass = os.getenv("POSTGRES_PASSWORD", "password")

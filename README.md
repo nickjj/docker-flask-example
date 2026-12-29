@@ -83,7 +83,6 @@ and changes.
 - **Packages and extensions**:
     - *[gunicorn](https://gunicorn.org/)* for an app server in both development and production
     - *[Flask-DB](https://github.com/nickjj/flask-db)* to help manage, migrate and seed your database
-    - *[Flask-Static-Digest](https://github.com/nickjj/flask-static-digest)* to md5 tag and gzip your static files (and add optional CDN support)
     - *[Flask-Secrets](https://github.com/nickjj/flask-secrets)* to quickly generate secure random tokens you can use for various things
     - *[Flask-DebugToolbar](https://github.com/flask-debugtoolbar/flask-debugtoolbar)* to show useful information for debugging
 - **Linting, formatting and testing**:
@@ -100,6 +99,7 @@ and changes.
     - `assets/` contains all your CSS, JS, images, fonts, etc. and is managed by esbuild
     - Custom `502.html` and `maintenance.html` pages
     - Generate favicons using modern best practices
+    - Use [Stampy](https://github.com/nickjj/stampy) to digest and compress static files with optional CDN support
 - **Flask defaults that are changed**:
     - `public/` is the static directory where Flask will serve static files from
     - `static_url_path` is set to `""` to remove the `/static` URL prefix for static files

@@ -252,18 +252,6 @@ wheels = [
 ]
 
 [[package]]
-name = "flask-static-digest"
-version = "0.4.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "flask" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/03/cf/efbf6b9ca384f64a137daa0cca020ab862747c8e9ebcabb58f84415718e2/flask_static_digest-0.4.1.tar.gz", hash = "sha256:a6b38e953a4cfaac092e0ae40feea82a4f098bfac50969cefc48d4a9e7492e14", size = 13997, upload-time = "2024-05-17T16:03:59.827Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/4b/9e/48f26fb97d71c07251ad7d386e19e583430ac8b70c0bed4bc05eae71d4a5/Flask_Static_Digest-0.4.1-py3-none-any.whl", hash = "sha256:72bed5f614bcb57a81d2ebf6aa9ee3158a6057114b441ee791340b2c0df962b1", size = 6390, upload-time = "2024-05-17T16:03:58.083Z" },
-]
-
-[[package]]
 name = "gunicorn"
 version = "27.0.1"
 source = { registry = "https://pypi.org/simple" }
@@ -284,7 +272,6 @@ dependencies = [
     { name = "flask-debugtoolbar" },
     { name = "flask-secrets" },
     { name = "flask-sqlalchemy" },
-    { name = "flask-static-digest" },
     { name = "gunicorn" },
     { name = "jinja2" },
     { name = "psycopg" },
@@ -307,7 +294,6 @@ requires-dist = [
     { name = "flask-debugtoolbar", specifier = "==0.16.0" },
     { name = "flask-secrets", specifier = "==0.1.0" },
     { name = "flask-sqlalchemy", specifier = "==3.1.1" },
-    { name = "flask-static-digest", specifier = "==0.4.1" },
     { name = "gunicorn", specifier = "==27.0.1" },
     { name = "jinja2", specifier = "==3.1.6" },
     { name = "psycopg", specifier = "==3.3.11" },

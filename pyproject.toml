@@ -12,7 +12,6 @@ dependencies = [
   "flask-debugtoolbar==0.16.0",
   "flask-secrets==0.1.0",
   "flask-sqlalchemy==3.1.1",
-  "flask-static-digest==0.4.1",
   "gunicorn==27.0.1",
   "jinja2==3.1.6",
   "psycopg==3.3.11",
